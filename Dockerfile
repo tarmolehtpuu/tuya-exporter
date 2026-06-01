@@ -6,6 +6,8 @@ COPY build/libs/app.jar app.jar
 ENV LISTEN_HOST=0.0.0.0
 ENV LISTEN_PORT=8080
 ENV LOG_LEVEL=INFO
+ENV DEVICE_CONFIG=devices.properties
+ENV DEVICE_DRIVER=tinytuya
 
 EXPOSE 8080
 

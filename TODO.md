@@ -1,2 +1,3 @@
 - Prometheus labels
-- null values in JSON
+- Support null values in JSON
+- Add python + tinytuya to Docker
