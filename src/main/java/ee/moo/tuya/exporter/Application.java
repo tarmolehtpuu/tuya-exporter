@@ -4,7 +4,7 @@ package ee.moo.tuya.exporter;
 import com.sun.net.httpserver.HttpServer;
 import ee.moo.tiny.common.log.Logger;
 import ee.moo.tuya.exporter.api.device.DeviceController;
-import ee.moo.tuya.exporter.api.device.filter.AuthenticationFilter;
+import ee.moo.tuya.exporter.api.auth.AuthenticationFilter;
 import ee.moo.tuya.exporter.api.health.HealthzController;
 import ee.moo.tuya.exporter.api.health.ReadyzController;
 import ee.moo.tuya.exporter.api.metrics.MetricsController;

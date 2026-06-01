@@ -1,4 +1,4 @@
-package ee.moo.tuya.exporter.api.device.filter;
+package ee.moo.tuya.exporter.api.auth;
 
 import com.sun.net.httpserver.Filter;
 import com.sun.net.httpserver.HttpExchange;
