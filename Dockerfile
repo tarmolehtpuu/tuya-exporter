@@ -1,5 +1,10 @@
 FROM azul/zulu-openjdk-alpine:25-latest
 
+RUN apk add --no-cache python3 py3-pip
+
+RUN pip install --no-cache-dir --break-system-packages pycryptodome requests colorama
+RUN pip install --no-cache-dir --break-system-packages --no-deps tinytuya
+
 WORKDIR /app
 COPY build/libs/app.jar app.jar
 

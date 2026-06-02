@@ -1,3 +1,2 @@
-- Add python + tinytuya to Docker
 - Write README.md
 - Add bling
