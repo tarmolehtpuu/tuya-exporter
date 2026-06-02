@@ -1,6 +1,7 @@
 package ee.moo.tuya.exporter.device;
 
 import ee.moo.tiny.common.log.Logger;
+import ee.moo.tiny.common.util.StringUtil;
 import ee.moo.tiny.prometheus.Label;
 import ee.moo.tiny.prometheus.Metric;
 import ee.moo.tiny.prometheus.MetricWithSamples;
@@ -138,11 +139,7 @@ public class DeviceRegistry {
         var fault = new ArrayList<Sample>();
 
         for (var device : devices) {
-            var labels = List.of(
-                new Label("device", device.id()),
-                new Label("tuya", device.tuyaId()),
-                new Label("type", device.type().toString())
-            );
+            var labels = labels(device);
 
             var stats = cache.get(device.id());
             if (stats == null) {
@@ -192,5 +189,26 @@ public class DeviceRegistry {
         metrics.add(new MetricWithSamples(DEVICE_FAULT, fault));
 
         return metrics;
+    }
+
+    private List<Label> labels(Device device) {
+        var labels = new ArrayList<Label>();
+        labels.add(new Label("device", device.id()));
+        labels.add(new Label("tuya_id", device.tuyaId()));
+        labels.add(new Label("name", device.name()));
+        labels.add(new Label("type", device.type()));
+
+        if (!StringUtil.isEmpty(device.ip())) {
+            labels.add(new Label("ip", device.ip()));
+        }
+        if (!StringUtil.isEmpty(device.location())) {
+            labels.add(new Label("location", device.location()));
+        }
+
+        for (var tag : device.tags()) {
+            labels.add(new Label(tag, true));
+        }
+
+        return labels;
     }
 }

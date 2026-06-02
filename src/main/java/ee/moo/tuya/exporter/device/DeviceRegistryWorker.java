@@ -16,7 +16,6 @@ public class DeviceRegistryWorker {
 
     private Future<?> task;
 
-
     public DeviceRegistryWorker(DeviceRegistry registry, Device device, ExecutorService executor) {
         this.registry = registry;
         this.device = device;

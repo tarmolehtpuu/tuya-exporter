@@ -1,3 +1,3 @@
-- Prometheus labels
 - Support null values in JSON
 - Add python + tinytuya to Docker
+- Device validator
