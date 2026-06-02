@@ -1,4 +1,4 @@
-# tuya-exporter ![Static Badge](https://img.shields.io/badge/version-0.0.1-blue)
+# tuya-exporter ![Static Badge](https://img.shields.io/badge/version-0.0.2-blue)
 
 ### ENV
 
