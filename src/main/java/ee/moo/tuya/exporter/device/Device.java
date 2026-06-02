@@ -3,6 +3,7 @@ package ee.moo.tuya.exporter.device;
 import ee.moo.tiny.common.log.Logger;
 import ee.moo.tiny.common.util.StringUtil;
 import ee.moo.tuya.exporter.device.driver.Driver;
+import ee.moo.tuya.exporter.device.driver.TestDriver;
 import ee.moo.tuya.exporter.device.driver.TinytuyaDriver;
 
 import java.util.*;
@@ -86,16 +87,27 @@ public record Device(
         return !StringUtil.isEmpty(this.ip);
     }
 
-    @SuppressWarnings("SwitchStatementWithTooFewBranches")
     public static void setDriver(String driver) {
         log.info("Using '%s' as device driver", driver);
         switch (driver) {
             case "tinytuya":
                 Device.driver = new TinytuyaDriver();
                 break;
+            case "test":
+                Device.driver = new TestDriver();
+                break;
             default:
                 throw new DeviceException("Unsupported driver: %s", driver);
         }
+    }
+
+    public static Driver getDriver() {
+        return Device.driver;
+    }
+
+    public static void resetDriver() {
+        log.info("Resetting device driver to null");
+        Device.driver = null;
     }
 
     public static List<Device> load(Properties properties) {

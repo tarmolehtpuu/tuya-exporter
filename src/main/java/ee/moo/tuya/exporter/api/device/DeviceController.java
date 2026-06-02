@@ -43,9 +43,6 @@ public class DeviceController extends Controller {
         if (!StringUtil.equals(ns, route.ns())) {
             return Route.UNKNOWN;
         }
-        if (!StringUtil.equals("devices", route.controller())) {
-            return Route.UNKNOWN;
-        }
         if (StringUtil.equals("GET", method)) {
             if (!Set.of("show", "status", "stats", "index").contains(route.action())) {
                 return Route.UNKNOWN;
@@ -172,9 +169,6 @@ public class DeviceController extends Controller {
     }
 
     private Device findDevice(Long id) {
-        if (id == null || id == 0) {
-            return null;
-        }
         return devices.stream()
             .filter(d -> Long.valueOf(d.id()).equals(id))
             .findFirst()

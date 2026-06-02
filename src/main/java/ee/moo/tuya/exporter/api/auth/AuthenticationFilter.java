@@ -20,7 +20,7 @@ public class AuthenticationFilter extends Filter {
     public void doFilter(HttpExchange exchange, Chain chain) throws IOException {
         var bearer = getBearerToken(exchange);
 
-        if (token == null) {
+        if (bearer == null) {
             error(exchange,401, "ERROR 401: Unauthorized");
             return;
         }

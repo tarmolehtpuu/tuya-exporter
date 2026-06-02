@@ -6,19 +6,13 @@ public enum DeviceType {
     WATER_LEAK_DETECTOR,
     SMOKE_DETECTOR;
 
-    @SuppressWarnings("EnhancedSwitchMigration")
     public static DeviceType parse(String type) {
-        switch (type) {
-            case "cz":
-                return SOCKET;
-            case "dlq":
-                return CIRCUIT_BREAKER;
-            case "sj":
-                return WATER_LEAK_DETECTOR;
-            case "ywbj":
-                return SMOKE_DETECTOR;
-            default:
-                throw new DeviceException("Unknown device type: %s", type);
-        }
+        return switch (type) {
+            case "cz", "SOCKET" -> SOCKET;
+            case "dlq", "CIRCUIT_BREAKER" -> CIRCUIT_BREAKER;
+            case "sj", "WATER_LEAK_DETECTOR" -> WATER_LEAK_DETECTOR;
+            case "ywbj", "SMOKE_DETECTOR" -> SMOKE_DETECTOR;
+            default -> throw new DeviceException("Unknown device type: %s", type);
+        };
     }
 }

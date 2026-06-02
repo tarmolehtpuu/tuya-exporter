@@ -3,8 +3,8 @@ package ee.moo.tuya.exporter;
 
 import com.sun.net.httpserver.HttpServer;
 import ee.moo.tiny.common.log.Logger;
-import ee.moo.tuya.exporter.api.device.DeviceController;
 import ee.moo.tuya.exporter.api.auth.AuthenticationFilter;
+import ee.moo.tuya.exporter.api.device.DeviceController;
 import ee.moo.tuya.exporter.api.health.HealthzController;
 import ee.moo.tuya.exporter.api.health.ReadyzController;
 import ee.moo.tuya.exporter.api.metrics.MetricsController;
@@ -24,25 +24,27 @@ public class Application {
 
     private static final Logger log = new Logger(Application.class);
 
+    private final Map<String, String> env;
+
     private List<Device> devices = new ArrayList<>();
 
     private HttpServer server;
 
     private DeviceRegistry registry;
 
-    public Application() {
+    public Application(Map<String, String> env) {
+        this.env = env;
     }
 
     static void main() throws Exception {
-        var env = System.getenv();
-        var app = new Application();
+        var app = new Application(System.getenv());
 
-        app.startDriver(env);
+        app.startDriver();
         app.startRegistry();
-        app.startServer(env);
+        app.startServer();
     }
 
-    public void startDriver(Map<String, String> env) throws Exception {
+    public void startDriver() throws Exception {
         log.info("Device Driver starting...");
 
         var driver = "tinytuya";
@@ -74,7 +76,7 @@ public class Application {
         log.info("Device Registry started");
     }
 
-    public void startServer(Map<String, String> env) throws Exception {
+    public void startServer() throws Exception {
         log.info("HttpServer starting...");
 
         var host = "0.0.0.0";
@@ -125,7 +127,8 @@ public class Application {
         }
         if (devices != null) {
             log.info("Device Driver shutting down...");
-            devices.clear();
+            devices = new ArrayList<>();
+            Device.resetDriver();
             log.info("Device Driver stopped");
         }
     }
