@@ -1,7 +1,5 @@
 - Write README.md
-- Write tests
-  - metrics (api)
-  - device (device)
+- Device tests
 - LICENSE
 - NOTICE
 - Copyright headers
