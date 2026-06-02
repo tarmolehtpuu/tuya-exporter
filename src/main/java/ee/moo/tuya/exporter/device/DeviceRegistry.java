@@ -126,10 +126,6 @@ public class DeviceRegistry {
             .next(device.id(), stats.timestamp(), prev, stats));
     }
 
-    public List<Device> getDevices() {
-        return devices;
-    }
-
     public Device getDevice(Integer id) {
         return devices.stream()
             .filter(d -> d.id().equals(id))

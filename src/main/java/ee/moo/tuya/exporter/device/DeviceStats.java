@@ -31,7 +31,7 @@ public record DeviceStats(
     }
 
     public boolean isOnline() {
-        if (this.timestamp == 0 || this.timestamp <= 0L) {
+        if (this.timestamp == null || this.timestamp <= 0L) {
             return false;
         }
         return Objects.equals(Boolean.TRUE, this.online);

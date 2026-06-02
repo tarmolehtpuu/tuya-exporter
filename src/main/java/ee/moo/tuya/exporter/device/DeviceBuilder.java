@@ -44,52 +44,82 @@ public class DeviceBuilder {
     }
 
     public DeviceBuilder tuyaId(String tuyaId) {
-        this.tuyaId = tuyaId;
+        tuyaId = StringUtil.trim(tuyaId);
+        if (!StringUtil.isEmpty(tuyaId)) {
+            this.tuyaId = tuyaId;
+        }
         return this;
     }
 
     public DeviceBuilder name(String name) {
-        this.name = name;
+        name = StringUtil.trim(name);
+        if (!StringUtil.isEmpty(name)) {
+            this.name = name;
+        }
         return this;
     }
 
     public DeviceBuilder type(String type) {
-        this.type = DeviceType.parse(type);
+        type = StringUtil.trim(type);
+        if (!StringUtil.isEmpty(type)) {
+            this.type = DeviceType.parse(type);
+        }
         return this;
     }
 
     public DeviceBuilder version(String version) {
-        this.version = version;
+        version = StringUtil.trim(version);
+        if (!StringUtil.isEmpty(version)) {
+            this.version = version;
+        }
         return this;
     }
 
     public DeviceBuilder ip(String ip) {
-        this.ip = ip;
+        ip = StringUtil.trim(ip);
+        if (!StringUtil.isEmpty(ip)) {
+            this.ip = ip;
+        }
         return this;
     }
 
     public DeviceBuilder mac(String mac) {
-        this.mac = mac;
+        mac = StringUtil.trim(mac);
+        if (!StringUtil.isEmpty(mac)) {
+            this.mac = mac;
+        }
         return this;
     }
 
     public DeviceBuilder uuid(String uuid) {
-        this.uuid = uuid;
+        uuid = StringUtil.trim(uuid);
+        if (!StringUtil.isEmpty(uuid)) {
+            this.uuid = uuid;
+        }
         return this;
     }
 
     public DeviceBuilder key(String key) {
-        this.key = key;
+        key = StringUtil.trim(key);
+        if (!StringUtil.isEmpty(key)) {
+            this.key = key;
+        }
         return this;
     }
 
     public DeviceBuilder note(String note) {
-        this.note = note;
+        note = StringUtil.trim(note);
+        if (!StringUtil.isEmpty(note)) {
+            this.note = note;
+        }
         return this;
     }
 
     public DeviceBuilder location(String location) {
-        this.location = location;
+        location = StringUtil.trim(location);
+        if (!StringUtil.isEmpty(location)) {
+            this.location = location;
+        }
         return this;
     }
 
@@ -97,7 +127,10 @@ public class DeviceBuilder {
         if (this.tags == null) {
             this.tags = new ArrayList<>();
         }
-        this.tags.add(tag);
+        tag = StringUtil.trim(tag);
+        if (!StringUtil.isEmpty(tag)) {
+            this.tags.add(tag);
+        }
         return this;
     }
 
@@ -132,9 +165,7 @@ public class DeviceBuilder {
                 note(value);
                 break;
             case "location":
-                if (!StringUtil.isEmpty(value)) {
-                    location(value);
-                }
+                location(value);
                 break;
             case "tags":
                 for (var tag : StringUtil.split(value, ",")) {
