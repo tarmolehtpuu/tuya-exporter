@@ -28,7 +28,7 @@ public abstract class IntegrationTest {
     public static final String APPLICATION_HOST = "127.0.0.1";
     public static final int APPLICATION_PORT = 8081;
 
-    public static final String DEVICE_CONFIG = "src/test/java/resources/test.properties";
+    public static final String DEVICE_CONFIG = "src/test/resources/test.properties";
     public static final String DEVICE_DRIVER = "test";
 
     public static final Duration HTTP_CONN_TIMEOUT = Duration.ofMillis(2000);
@@ -49,6 +49,7 @@ public abstract class IntegrationTest {
 
         application = new Application(env);
         application.startDriver();
+        application.startRegistry(false);
         application.startServer();
     }
 
@@ -72,12 +73,16 @@ public abstract class IntegrationTest {
         }
     }
 
-    public void deviceOn(Integer id) {
-        ((TestDriver) Device.getDriver()).addStatus(id, true);
+    public void deviceOn(Integer... ids) {
+        for (var id : ids) {
+            ((TestDriver) Device.getDriver()).addStatus(id, true);
+        }
     }
 
-    public void deviceOff(Integer id) {
-        ((TestDriver) Device.getDriver()).addStatus(id, false);
+    public void deviceOff(Integer... ids) {
+        for (var id : ids) {
+            ((TestDriver) Device.getDriver()).addStatus(id, false);
+        }
     }
 
     public void deviceStats(Integer id, DeviceStats stats) {

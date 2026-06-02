@@ -40,8 +40,12 @@ public class Application {
         var app = new Application(System.getenv());
 
         app.startDriver();
-        app.startRegistry();
+        app.startRegistry(true);
         app.startServer();
+    }
+
+    public DeviceRegistry getRegistry() {
+        return registry;
     }
 
     public void startDriver() throws Exception {
@@ -69,11 +73,15 @@ public class Application {
         log.info("Device Driver started");
     }
 
-    public void startRegistry() {
+    public void startRegistry(boolean poll) {
         log.info("Device Registry starting...");
         registry = new DeviceRegistry(devices);
-        registry.start();
-        log.info("Device Registry started");
+        if (poll) {
+            registry.start();
+            log.info("Device registry started (POLL)");
+        } else {
+            log.info("Device registry started (NOPOLL)");
+        }
     }
 
     public void startServer() throws Exception {

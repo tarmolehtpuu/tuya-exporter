@@ -1,0 +1,44 @@
+# HELP tuya_device_online If device is online (powered on and network connected) (on = 1.0 / off = 0.0)
+# TYPE tuya_device_online gauge
+tuya_device_online{device="21",tuya_id="5g4ubndkssyosbrkqwxi3z",name="breaker21",type="CIRCUIT_BREAKER",ip="10.10.10.21",location="pool",pump="true"} 1.0
+tuya_device_online{device="22",tuya_id="meuu4xwlsfmvsh4cfxnz32",name="breaker22",type="CIRCUIT_BREAKER",ip="10.10.10.22",location="pool",pump="true"} 1.0
+tuya_device_online{device="101",tuya_id="o4uuulapnychprkd4apcnm",name="plug101",type="SOCKET",ip="10.10.10.101"} 1.0
+tuya_device_online{device="102",tuya_id="cxk0ljyt2bmotyu3pqhyxs",name="plug102",type="SOCKET",ip="10.10.10.102",location="solar",miner="true"} 1.0
+# HELP tuya_device_energy_total Total energy consumed by device in kw/h
+# TYPE tuya_device_energy_total counter
+tuya_device_energy_total{device="21",tuya_id="5g4ubndkssyosbrkqwxi3z",name="breaker21",type="CIRCUIT_BREAKER",ip="10.10.10.21",location="pool",pump="true"} 0.0
+tuya_device_energy_total{device="22",tuya_id="meuu4xwlsfmvsh4cfxnz32",name="breaker22",type="CIRCUIT_BREAKER",ip="10.10.10.22",location="pool",pump="true"} 0.0
+tuya_device_energy_total{device="101",tuya_id="o4uuulapnychprkd4apcnm",name="plug101",type="SOCKET",ip="10.10.10.101"} 0.0
+tuya_device_energy_total{device="102",tuya_id="cxk0ljyt2bmotyu3pqhyxs",name="plug102",type="SOCKET",ip="10.10.10.102",location="solar",miner="true"} 0.0
+# HELP tuya_device_power Current device power in W
+# TYPE tuya_device_power gauge
+tuya_device_power{device="21",tuya_id="5g4ubndkssyosbrkqwxi3z",name="breaker21",type="CIRCUIT_BREAKER",ip="10.10.10.21",location="pool",pump="true"} 1410.0
+tuya_device_power{device="22",tuya_id="meuu4xwlsfmvsh4cfxnz32",name="breaker22",type="CIRCUIT_BREAKER",ip="10.10.10.22",location="pool",pump="true"} 936.0
+tuya_device_power{device="101",tuya_id="o4uuulapnychprkd4apcnm",name="plug101",type="SOCKET",ip="10.10.10.101"} 464.0
+tuya_device_power{device="102",tuya_id="cxk0ljyt2bmotyu3pqhyxs",name="plug102",type="SOCKET",ip="10.10.10.102",location="solar",miner="true"} 0.0
+# HELP tuya_device_current Current device current in A
+# TYPE tuya_device_current gauge
+tuya_device_current{device="21",tuya_id="5g4ubndkssyosbrkqwxi3z",name="breaker21",type="CIRCUIT_BREAKER",ip="10.10.10.21",location="pool",pump="true"} 6.0
+tuya_device_current{device="22",tuya_id="meuu4xwlsfmvsh4cfxnz32",name="breaker22",type="CIRCUIT_BREAKER",ip="10.10.10.22",location="pool",pump="true"} 4.0
+tuya_device_current{device="101",tuya_id="o4uuulapnychprkd4apcnm",name="plug101",type="SOCKET",ip="10.10.10.101"} 2.0
+tuya_device_current{device="102",tuya_id="cxk0ljyt2bmotyu3pqhyxs",name="plug102",type="SOCKET",ip="10.10.10.102",location="solar",miner="true"} 0.0
+# HELP tuya_device_voltage Current device voltage in V
+# TYPE tuya_device_voltage gauge
+tuya_device_voltage{device="21",tuya_id="5g4ubndkssyosbrkqwxi3z",name="breaker21",type="CIRCUIT_BREAKER",ip="10.10.10.21",location="pool",pump="true"} 235.0
+tuya_device_voltage{device="22",tuya_id="meuu4xwlsfmvsh4cfxnz32",name="breaker22",type="CIRCUIT_BREAKER",ip="10.10.10.22",location="pool",pump="true"} 234.0
+tuya_device_voltage{device="101",tuya_id="o4uuulapnychprkd4apcnm",name="plug101",type="SOCKET",ip="10.10.10.101"} 232.0
+tuya_device_voltage{device="102",tuya_id="cxk0ljyt2bmotyu3pqhyxs",name="plug102",type="SOCKET",ip="10.10.10.102",location="solar",miner="true"} 0.0
+# HELP tuya_device_temperature Current device temperature in C
+# TYPE tuya_device_temperature gauge
+tuya_device_temperature{device="21",tuya_id="5g4ubndkssyosbrkqwxi3z",name="breaker21",type="CIRCUIT_BREAKER",ip="10.10.10.21",location="pool",pump="true"} 42.5
+tuya_device_temperature{device="22",tuya_id="meuu4xwlsfmvsh4cfxnz32",name="breaker22",type="CIRCUIT_BREAKER",ip="10.10.10.22",location="pool",pump="true"} 41.5
+tuya_device_on{device="21",tuya_id="5g4ubndkssyosbrkqwxi3z",name="breaker21",type="CIRCUIT_BREAKER",ip="10.10.10.21",location="pool",pump="true"} 1.0
+tuya_device_on{device="22",tuya_id="meuu4xwlsfmvsh4cfxnz32",name="breaker22",type="CIRCUIT_BREAKER",ip="10.10.10.22",location="pool",pump="true"} 1.0
+tuya_device_on{device="101",tuya_id="o4uuulapnychprkd4apcnm",name="plug101",type="SOCKET",ip="10.10.10.101"} 1.0
+tuya_device_on{device="102",tuya_id="cxk0ljyt2bmotyu3pqhyxs",name="plug102",type="SOCKET",ip="10.10.10.102",location="solar",miner="true"} 0.0
+# HELP tuya_device_fault If device has a fault (fault = 1.0 / no fault = 0.0)
+# TYPE tuya_device_fault gauge
+tuya_device_fault{device="21",tuya_id="5g4ubndkssyosbrkqwxi3z",name="breaker21",type="CIRCUIT_BREAKER",ip="10.10.10.21",location="pool",pump="true"} 0.0
+tuya_device_fault{device="22",tuya_id="meuu4xwlsfmvsh4cfxnz32",name="breaker22",type="CIRCUIT_BREAKER",ip="10.10.10.22",location="pool",pump="true"} 0.0
+tuya_device_fault{device="101",tuya_id="o4uuulapnychprkd4apcnm",name="plug101",type="SOCKET",ip="10.10.10.101"} 0.0
+tuya_device_fault{device="102",tuya_id="cxk0ljyt2bmotyu3pqhyxs",name="plug102",type="SOCKET",ip="10.10.10.102",location="solar",miner="true"} 1.0

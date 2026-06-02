@@ -126,6 +126,17 @@ public class DeviceRegistry {
             .next(device.id(), stats.timestamp(), prev, stats));
     }
 
+    public List<Device> getDevices() {
+        return devices;
+    }
+
+    public Device getDevice(Integer id) {
+        return devices.stream()
+            .filter(d -> d.id().equals(id))
+            .findFirst()
+            .orElse(null);
+    }
+
     public List<MetricWithSamples> getMetrics() {
         var metrics = new ArrayList<MetricWithSamples>();
 
