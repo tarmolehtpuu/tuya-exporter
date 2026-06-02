@@ -62,19 +62,22 @@ public record Device(
 
     public Device validate() {
         if (id == null || id <= 0) {
-            throw new DeviceException("Missing device ID: %s", id);
+            throw new DeviceException("Missing device ID");
         }
         if (StringUtil.isEmpty(tuyaId)) {
-            throw new DeviceException("Missing tuya ID (device=%d): %s", id, tuyaId);
+            throw new DeviceException("Missing tuya ID (device=%d)", id);
         }
         if (StringUtil.isEmpty(name)) {
-            throw new DeviceException("Missing name (device=%d): %s", id, name);
+            throw new DeviceException("Missing name (device=%d)", id);
         }
         if (type == null) {
-            throw new DeviceException("Missing type (device=%d): %s", id, type);
+            throw new DeviceException("Missing type (device=%d)", id);
+        }
+        if (StringUtil.isEmpty(key)) {
+            throw new DeviceException("Missing key (device=%d)", id);
         }
         if (StringUtil.isEmpty(version)) {
-            throw new DeviceException("Missing version (device=%d): %s", id, version);
+            throw new DeviceException("Missing version (device=%d)", id);
         }
         if (tags != null && tags.size() > 5) {
             throw new DeviceException("Too many tags (device=%d): %s", id, String.join(",", tags));
