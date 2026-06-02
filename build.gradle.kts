@@ -171,6 +171,7 @@ tasks.jar {
             "Implementation-Version" to project.version,
             "Main-Class" to "ee.moo.tuya.exporter.Application",
             "Bundle-Copyright" to "Copyright 2026 Tarmo Lehtpuu",
+            "Bundle-License" to "http://www.apache.org/licenses/LICENSE-2.0"
         )
     }
 }
