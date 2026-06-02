@@ -120,7 +120,7 @@ public class DeviceTest {
 
     @Test
     public void testUnsupportedDriver() {
-        var  e = assertThrows(DeviceException.class, () -> {
+        var e = assertThrows(DeviceException.class, () -> {
             Device.setDriver("foobar");
         });
         assertEquals("Unsupported driver: foobar", e.getMessage());

@@ -46,32 +46,6 @@ public record DeviceStats(
         );
     }
 
-    public boolean isOnline() {
-        if (this.timestamp == null || this.timestamp <= 0L) {
-            return false;
-        }
-        return Objects.equals(Boolean.TRUE, this.online);
-    }
-
-    @Override
-    public Double power() {
-        if (this.power == null && this.current != null && this.voltage != null) {
-            return current * voltage;
-        }
-        if (this.power == null) {
-            return 0.0;
-        }
-        return this.power;
-    }
-
-    @Override
-    public Double energy() {
-        if (this.energy == null) {
-            return 0.0;
-        }
-        return this.energy;
-    }
-
     public static long sampleInterval(DeviceStats prev, DeviceStats next) {
         if (prev == null || prev.timestamp() == null || prev.timestamp() <= 0L) {
             return 0L;
@@ -121,5 +95,31 @@ public record DeviceStats(
             next.on(),
             next.fault()
         );
+    }
+
+    public boolean isOnline() {
+        if (this.timestamp == null || this.timestamp <= 0L) {
+            return false;
+        }
+        return Objects.equals(Boolean.TRUE, this.online);
+    }
+
+    @Override
+    public Double power() {
+        if (this.power == null && this.current != null && this.voltage != null) {
+            return current * voltage;
+        }
+        if (this.power == null) {
+            return 0.0;
+        }
+        return this.power;
+    }
+
+    @Override
+    public Double energy() {
+        if (this.energy == null) {
+            return 0.0;
+        }
+        return this.energy;
     }
 }

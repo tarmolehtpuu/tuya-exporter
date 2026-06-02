@@ -16,13 +16,13 @@
  */
 package ee.moo.tuya.exporter.device.driver;
 
-import ee.moo.tuya.exporter.device.Device;
-import ee.moo.tuya.exporter.device.DeviceException;
-import ee.moo.tuya.exporter.device.DeviceStats;
 import ee.moo.tiny.common.log.Logger;
 import ee.moo.tiny.common.util.StringUtil;
 import ee.moo.tiny.json.Json;
 import ee.moo.tiny.json.JsonObject;
+import ee.moo.tuya.exporter.device.Device;
+import ee.moo.tuya.exporter.device.DeviceException;
+import ee.moo.tuya.exporter.device.DeviceStats;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -70,6 +70,42 @@ public class TinytuyaDriver implements Driver {
         d.set_version(float(os.environ['TUYA_VERSION']))
         print(json.dumps(d.status()))
         """;
+
+    private static String readToString(InputStream is) {
+        try (is) {
+            return new String(is.readAllBytes(), UTF_8);
+        } catch (IOException e) {
+            throw new DeviceException("Tinytuya Error: %s", e.getMessage(), e);
+        }
+    }
+
+    private static Double readPower(JsonObject obj) {
+        return obj.contains("19") ? obj.getInt("19") / 10.0 : null;
+    }
+
+    private static Double readCurrent(JsonObject obj) {
+        return obj.contains("18") ? obj.getInt("18") / 1000.0 : null;
+    }
+
+    private static Double readVoltage(JsonObject obj) {
+        return obj.contains("20") ? obj.getInt("20") / 10.0 : null;
+    }
+
+    private static Double readTemperature(JsonObject obj) {
+        return obj.contains("47") ? obj.getDouble("47") : null;
+    }
+
+    private static Boolean readOn(JsonObject obj) {
+        return obj.contains("1") ? obj.getBoolean("1") : null;
+    }
+
+    private static Boolean readOnline(JsonObject obj) {
+        return true;
+    }
+
+    private static Boolean readFault(JsonObject obj) {
+        return obj.contains("26") ? obj.getInt("26") != 0 : null;
+    }
 
     @Override
     public boolean getStatus(Device device) {
@@ -186,41 +222,5 @@ public class TinytuyaDriver implements Driver {
             .filter(s -> !StringUtil.isEmpty(s))
             .findFirst()
             .orElse("");
-    }
-
-    private static String readToString(InputStream is) {
-        try (is) {
-            return new String(is.readAllBytes(), UTF_8);
-        } catch (IOException e) {
-            throw new DeviceException("Tinytuya Error: %s", e.getMessage(), e);
-        }
-    }
-
-    private static Double readPower(JsonObject obj) {
-        return obj.contains("19") ? obj.getInt("19") / 10.0 : null;
-    }
-
-    private static Double readCurrent(JsonObject obj) {
-        return obj.contains("18") ? obj.getInt("18") / 1000.0 : null;
-    }
-
-    private static Double readVoltage(JsonObject obj) {
-        return obj.contains("20") ? obj.getInt("20") / 10.0 : null;
-    }
-
-    private static Double readTemperature(JsonObject obj) {
-        return obj.contains("47") ? obj.getDouble("47") : null;
-    }
-
-    private static Boolean readOn(JsonObject obj) {
-        return obj.contains("1") ? obj.getBoolean("1") : null;
-    }
-
-    private static Boolean readOnline(JsonObject obj) {
-        return true;
-    }
-
-    private static Boolean readFault(JsonObject obj) {
-        return obj.contains("26") ? obj.getInt("26") != 0 : null;
     }
 }

@@ -44,6 +44,58 @@ public record Device(
 
     private static Driver driver;
 
+    public static Driver getDriver() {
+        return Device.driver;
+    }
+
+    public static void setDriver(String driver) {
+        log.info("Using '%s' as device driver", driver);
+        switch (driver) {
+            case "tinytuya":
+                Device.driver = new TinytuyaDriver();
+                break;
+            case "test":
+                Device.driver = new TestDriver();
+                break;
+            default:
+                throw new DeviceException("Unsupported driver: %s", driver);
+        }
+    }
+
+    public static void resetDriver() {
+        log.info("Resetting device driver to null");
+        Device.driver = null;
+    }
+
+    public static List<Device> load(Properties properties) {
+        var builders = new HashMap<Integer, DeviceBuilder>();
+
+        for (var entry : properties.entrySet()) {
+            var pattern = Pattern.compile("^device(\\d+)\\.([a-z]+)$");
+            var matcher = pattern.matcher(String.valueOf(entry.getKey()));
+
+            if (matcher.matches()) {
+                var id = Integer.parseInt(matcher.group(1));
+                var key = matcher.group(2);
+                var val = String.valueOf(entry.getValue());
+
+                builders.computeIfAbsent(id, DeviceBuilder::new).set(key, val);
+            }
+        }
+
+        var devices = new ArrayList<Device>();
+        for (var id : builders.keySet()) {
+            devices.add(builders.get(id).build().validate());
+        }
+        devices.sort(Comparator.comparing(Device::id));
+
+        for (var device : devices) {
+            log.info(device.toString());
+        }
+
+        return Collections.unmodifiableList(devices);
+    }
+
     public boolean getStatus() {
         return driver.getStatus(this);
     }
@@ -104,57 +156,5 @@ public record Device(
 
     public boolean canMonitor() {
         return !StringUtil.isEmpty(this.ip);
-    }
-
-    public static void setDriver(String driver) {
-        log.info("Using '%s' as device driver", driver);
-        switch (driver) {
-            case "tinytuya":
-                Device.driver = new TinytuyaDriver();
-                break;
-            case "test":
-                Device.driver = new TestDriver();
-                break;
-            default:
-                throw new DeviceException("Unsupported driver: %s", driver);
-        }
-    }
-
-    public static Driver getDriver() {
-        return Device.driver;
-    }
-
-    public static void resetDriver() {
-        log.info("Resetting device driver to null");
-        Device.driver = null;
-    }
-
-    public static List<Device> load(Properties properties) {
-        var builders = new HashMap<Integer, DeviceBuilder>();
-
-        for (var entry : properties.entrySet()) {
-            var pattern = Pattern.compile("^device(\\d+)\\.([a-z]+)$");
-            var matcher = pattern.matcher(String.valueOf(entry.getKey()));
-
-            if (matcher.matches()) {
-                var id = Integer.parseInt(matcher.group(1));
-                var key = matcher.group(2);
-                var val = String.valueOf(entry.getValue());
-
-                builders.computeIfAbsent(id, DeviceBuilder::new).set(key, val);
-            }
-        }
-
-        var devices = new ArrayList<Device>();
-        for (var id : builders.keySet()) {
-            devices.add(builders.get(id).build().validate());
-        }
-        devices.sort(Comparator.comparing(Device::id));
-
-        for (var device : devices) {
-            log.info(device.toString());
-        }
-
-        return Collections.unmodifiableList(devices);
     }
 }

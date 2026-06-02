@@ -1,5 +1,2 @@
 - Write README.md
 - Fix bling
-- LICENSE
-- NOTICE
-- Copyright headers

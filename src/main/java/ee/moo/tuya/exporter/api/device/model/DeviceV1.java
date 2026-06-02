@@ -17,9 +17,9 @@
 package ee.moo.tuya.exporter.api.device.model;
 
 import ee.moo.tiny.common.util.StringUtil;
+import ee.moo.tiny.json.JsonObject;
 import ee.moo.tuya.exporter.device.Device;
 import ee.moo.tuya.exporter.device.DeviceType;
-import ee.moo.tiny.json.JsonObject;
 
 import java.util.List;
 
