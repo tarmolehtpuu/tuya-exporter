@@ -1,6 +1,5 @@
 - Write README.md
 - Fix bling
-- Device tests
 - LICENSE
 - NOTICE
 - Copyright headers
