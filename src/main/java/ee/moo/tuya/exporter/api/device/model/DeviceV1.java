@@ -1,5 +1,6 @@
 package ee.moo.tuya.exporter.api.device.model;
 
+import ee.moo.tiny.common.util.StringUtil;
 import ee.moo.tuya.exporter.device.Device;
 import ee.moo.tuya.exporter.device.DeviceType;
 import ee.moo.tiny.json.JsonObject;
@@ -46,11 +47,21 @@ public record DeviceV1(
         obj.put("name", name());
         obj.put("type", type().toString());
         obj.put("version", version());
-        obj.put("ip", ip());
-        obj.put("mac", mac());
-        obj.put("uuid", uuid());
-        obj.put("note", note());
-        obj.put("location", location());
+        if (!StringUtil.isEmpty(ip())) {
+            obj.put("ip", ip());
+        }
+        if (!StringUtil.isEmpty(mac())) {
+            obj.put("mac", mac());
+        }
+        if (!StringUtil.isEmpty(uuid())) {
+            obj.put("uuid", uuid());
+        }
+        if (!StringUtil.isEmpty(note())) {
+            obj.put("note", note());
+        }
+        if (!StringUtil.isEmpty(location())) {
+            obj.put("location", location());
+        }
         obj.put("tags", tags());
 
         return obj;
