@@ -1,9 +1,9 @@
 package ee.moo.tuya.exporter.device;
 
-import ee.moo.tuya.exporter.device.driver.Driver;
-import ee.moo.tuya.exporter.device.driver.TinytuyaDriver;
 import ee.moo.tiny.common.log.Logger;
 import ee.moo.tiny.common.util.StringUtil;
+import ee.moo.tuya.exporter.device.driver.Driver;
+import ee.moo.tuya.exporter.device.driver.TinytuyaDriver;
 
 import java.util.*;
 import java.util.regex.Pattern;
@@ -59,6 +59,29 @@ public record Device(
         return this.tags;
     }
 
+    public Device validate() {
+        if (id == null || id <= 0) {
+            throw new DeviceException("Missing device ID: %s", id);
+        }
+        if (StringUtil.isEmpty(tuyaId)) {
+            throw new DeviceException("Missing tuya ID (device=%d): %s", id, tuyaId);
+        }
+        if (StringUtil.isEmpty(name)) {
+            throw new DeviceException("Missing name (device=%d): %s", id, name);
+        }
+        if (type == null) {
+            throw new DeviceException("Missing type (device=%d): %s", id, type);
+        }
+        if (StringUtil.isEmpty(version)) {
+            throw new DeviceException("Missing version (device=%d): %s", id, version);
+        }
+        if (tags != null && tags.size() > 5) {
+            throw new DeviceException("Too many tags (device=%d): %s", id, String.join(",", tags));
+        }
+
+        return this;
+    }
+
     public boolean canMonitor() {
         return !StringUtil.isEmpty(this.ip);
     }
@@ -93,7 +116,7 @@ public record Device(
 
         var devices = new ArrayList<Device>();
         for (var id : builders.keySet()) {
-            devices.add(builders.get(id).build());
+            devices.add(builders.get(id).build().validate());
         }
         devices.sort(Comparator.comparing(Device::id));
 

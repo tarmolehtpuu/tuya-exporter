@@ -1,2 +1,1 @@
 - Add python + tinytuya to Docker
-- Device validator
