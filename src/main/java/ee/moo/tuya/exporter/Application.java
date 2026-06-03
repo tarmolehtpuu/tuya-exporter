@@ -104,7 +104,7 @@ public class Application {
 
         var host = "0.0.0.0";
         if (env.containsKey("LISTEN_HOST")) {
-            host = "0.0.0.0";
+            host = env.get("LISTEN_HOST");
         }
 
         var port = 8080;
